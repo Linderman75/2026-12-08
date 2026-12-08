@@ -1,0 +1,24 @@
+{
+  "name": "2026-12-08",
+  "version": "1.0.0",
+  "description": "formation JS",
+  "main": "index.js",
+  "scripts": {
+    "start": " lite-server"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Linderman75/2026-12-08.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Linderman75/2026-12-08/issues"
+  },
+  "homepage": "https://github.com/Linderman75/2026-12-08#readme",
+  "devDependencies": {
+    "lite-server": "^2.6.1"
+  }
+}

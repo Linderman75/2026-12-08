@@ -1,5 +1,10 @@
-const navThumbmail = document.querySelector("#nav-thumbmail")
+import { ManageRoot } from "./router.js";
+let aNavsLink = document.querySelectorAll("nav a");
 
-navThumbmail.addEventListener('click', function(){
-    loadThumbmail();
-})
+aNavsLink.forEach(function (element) {
+  element.addEventListener("click", function (evt) {
+    evt.preventDefault();
+    history.pushState(undefined, undefined, element.getAttribute("href"));
+    ManageRoot();
+  });
+});

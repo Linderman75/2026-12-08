@@ -11,6 +11,7 @@ export function loadEditor() {
     const article = document.querySelector("article");
     article.innerHTML = html;
     fillSelect();
+    
     document.forms["meme-form"]
       .querySelectorAll("input, select")
       .forEach((input) => {
@@ -42,6 +43,7 @@ function fillSelect() {
       select.appendChild(opt);
     });
     fillInputs(currentMeme);
+    renderSvg(currentMeme);
   });
 }
 
@@ -49,7 +51,7 @@ function fillInputs(meme) {
   const form = document.forms["meme-form"];
 
   form["titre"].value = meme.titre;
-  form["image"].value = meme.imageID;
+  form["image"].value = meme.imageId;
   form["fontSize"].value = meme.fontSize;
   form["fontWeight"].value = meme.fontWeight;
   form["x"].value = meme.x;
@@ -82,6 +84,7 @@ function renderSvg(meme) {
       );
       imageTag.setAttribute("href", img.url);
       svg.insertBefore(imageTag, text);
+      svg.setAttribute("viewBox", `${ -meme.frameSizeX} ${ -meme.frameSizeY} ${img.w+(2*meme.frameSizeX)} ${img.h+(2*meme.frameSizeY)}`);
     } else {
       console.log("selctiond e aucune image");
     }

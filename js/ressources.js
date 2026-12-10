@@ -24,3 +24,18 @@ export function getImagesPromise() {
     return imagesPromise;
   }
 }
+
+let memesPromise;
+export function getMemesPromise(){
+    if(memesPromise)return memesPromise;
+    else{
+        memesPromise= fetch(REST_URL+'/memes').then(r=>r.json())
+        return memesPromise
+    }
+}
+
+export function getAllPromises(){
+    return Promise.all([getImagesPromise(),getMemesPromise()]).then(arr=>{
+        return {memes:arr[1], images:arr[0]}
+    })
+}

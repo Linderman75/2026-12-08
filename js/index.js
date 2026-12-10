@@ -8,3 +8,6 @@ aNavsLink.forEach(function (element) {
     ManageRoot();
   });
 });
+
+document.addEventListener("DOMContentLoaded", ManageRoot);
+ 

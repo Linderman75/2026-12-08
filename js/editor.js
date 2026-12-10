@@ -11,6 +11,22 @@ export function loadEditor() {
     const article = document.querySelector("article");
     article.innerHTML = html;
     fillSelect();
+    document.forms["meme-form"]
+      .querySelectorAll("input, select")
+      .forEach((input) => {
+        input.addEventListener("input", (evt) => {
+          if (evt.target.type === "checkbox") {
+            //acces par checked
+            currentMeme[evt.target.name] = evt.target.checked;
+          } else {
+            //acces par value
+            if (evt.target.name === "image")
+              currentMeme.imageId = Number(evt.target.value);
+            else currentMeme[evt.target.name] = evt.target.value;
+          }
+          renderSvg(currentMeme);
+        });
+      });
   });
 }
 
@@ -47,10 +63,30 @@ function fillInputs(meme) {
 
 function renderSvg(meme) {
   const svg = document.querySelector("article #viewer  svg");
-
-
-
+  const imagesPr = getImagesPromise();
   const text = svg.querySelector("text");
+
+  imagesPr.then((images) => {
+    let imageTag = svg.querySelector("image");
+    const img = images.find((imageUnique) => {
+      return imageUnique.id === meme.imageId;
+    });
+    console.log(img);
+    if (imageTag) {
+      imageTag.remove();
+    }
+    if (img) {
+      imageTag = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "image",
+      );
+      imageTag.setAttribute("href", img.url);
+      svg.insertBefore(imageTag, text);
+    } else {
+      console.log("selctiond e aucune image");
+    }
+  });
+
   text.innerHTML = meme.text;
 
   text.style.fontWeight = meme.fontWeight;
@@ -60,5 +96,5 @@ function renderSvg(meme) {
   text.setAttribute("fill", meme.color);
 
   text.setAttribute("font-style", meme.italic ? "italic" : "normal"); // ceci est une ternaire
-  text.setAttribute("text-decoration" ? "underline" : "none"); // ceci est une ternaire
+  text.setAttribute("text-decoration", meme.underline ? "underline" : "none"); // ceci est une ternaire
 }
